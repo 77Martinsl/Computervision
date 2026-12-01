@@ -73,8 +73,6 @@ public class Task3 {
         //rotates around the center mapping using inverse mapping AKA building transformed image from output to input
         // the centre is at (n-1)/2.0 in both directions
         double[][] output = new double[src.length][src[0].length];
-        
-        Task1 task1 = new Task1();
         //need to find the origin of the grid and angles
         double centreRow =(src.length-1)/2.0;
         double centreCol = (src[0].length-1)/2.0;
@@ -82,16 +80,21 @@ public class Task3 {
         double sinA = Math.sin(angleRad);
         for(int row =0; row < src.length; row++){
             for(int column = 0; column < src[0].length; column++){
+
                 // and then you move the point to the origin to make it easier to compute
-                double originy = row - centreRow;
                 double originx = column - centreCol;
+                double originy = row - centreRow;
                 //inverse mapping step- also the rotating maths part look week 4 for maths
-                double srcy = (originx * cosA) + (originy * sinA);
-                double srcx = ((-originx) * sinA) + (originy * cosA);
+                double srcx = (originx * cosA) + (originy * sinA);
+                double srcy = ((-originx) * sinA) + (originy * cosA);
                 //move back to origin and round to nearest pixel
-                int newRow = (int) Math.round(srcy+centreRow);
                 int newCol = (int) Math.round(srcx+centreCol);
-                output[row][column]= src[task1.clamp(newRow, src.length-1)][task1.clamp(newCol, src[0].length-1)];
+                int newRow = (int) Math.round(srcy+centreRow);
+               if (newRow < 0 || newRow >= src.length || newCol < 0 || newCol >= src[0].length) {
+                    output[row][column] = 255;
+                } else {
+                    output[row][column] = src[newRow][newCol];
+                }
             }
         }
         return output;

@@ -73,13 +73,13 @@ public class ImageViewer {
     }
 
     public void displayBrushSet(double[][][][] brushes) {
-    for (int s = 0; s < brushes.length; s++) {
-        for (int a = 0; a < brushes[s].length; a++) {
-            String fileName = "brush-" + s + "-" + a;
-            displayMap(brushes[s][a], fileName);
+        for (int s = 0; s < brushes.length; s++) {
+            for (int a = 0; a < brushes[s].length; a++) {
+                String fileName = "brush-" + s + "-" + a;
+                displayMap(brushes[s][a], fileName);
+            }
         }
     }
-}
 
     public void displayBrushSetInOneImage(double[][][][] brushes, String title) {
         //task 3 displays the brushed on one image
@@ -170,12 +170,14 @@ public class ImageViewer {
             e.printStackTrace();
         }
         //displays the image
+        /*
         JFrame frame = new JFrame(title);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.add(new JLabel(new ImageIcon(out)));
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+        */
     }
 
     private void writePGM(BufferedImage image, File file) throws IOException {

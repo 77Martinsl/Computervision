@@ -45,8 +45,9 @@ public class Relaxation {
             double[][][][] Task3CompactBrushSet = task3.createBrushSet(compactBrush, S, A);
             double[][][][] Task3ElongogatedBrushSet = task3.createBrushSet(elongatedBrush, S, A);
             //displays image by image
-            view.displayBrushSet(Task3ElongogatedBrushSet);
+            view.displayBrushSetInOneImage(Task3ElongogatedBrushSet, "temp");
             
+
              //task 4
             System.out.println("Task4 started");
             Task4 task4 = new Task4();
@@ -84,10 +85,12 @@ public class Relaxation {
 
 
             //task 7
+            /*
             System.out.println("Task7 started");
             Task7 task7 = new Task7();
             double[][][] task7Output = task7.customSLIC(image1, task1Output, Task3ElongogatedBrushSet, orientation);
             view.displayCanvas(task7Output, "result-extended.ppm");
+            */
 
 
             // Save result

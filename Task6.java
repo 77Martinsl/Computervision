@@ -98,8 +98,8 @@ public class Task6 {
             System.out.println("size"+size);
             String compactString = "intermediate-compact-" + size + ".pgm";
             String elString = "intermediate-elongated-" + size + ".pgm";
-            view.displayMap(compactLayer[S],compactString);
-            view.displayMap(elonLayer[S], elString);
+            view.displayMap(compactLayer[size+1],compactString);
+            view.displayMap(elonLayer[size+1], elString);
         }
 
         return canvas;
